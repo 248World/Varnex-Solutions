@@ -1,7 +1,8 @@
 import '@fontsource-variable/manrope'
 import './globals.css'
 import Link from 'next/link'
-import { url } from '../lib/site'
+import { url, services } from '../lib/site'
+import Yenrav from '../components/yenrav'
 export const metadata = {
   metadataBase: new URL(url),
   title: { default: 'Varnex Solutions | Software, Web, Mobile and AI', template: '%s | Varnex Solutions' },
@@ -20,7 +21,9 @@ export default function Layout({ children }) {
       <footer className="wrap">
         <p>Building Digital Solutions. Empowering the Future.</p>
         <p>© 2026 Varnex Solutions. All Rights Reserved.</p>
+        <p><a href="/privacy">Privacy</a></p>
       </footer>
+      <Yenrav services={services.map(s => s.name)} />
     </body></html>
   )
 }
