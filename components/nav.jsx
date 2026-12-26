@@ -35,7 +35,9 @@ export default function Nav() {
 
   return (
     <header className="wrap bar" onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
-      <Link href="/" className="logo">Varnex<span>Solutions</span></Link>
+      <Link href="/" className="logo" aria-label="Varnex Solutions, home">
+        <img className="on-dark" src="/logo-dark.svg" alt="" /><img className="on-light" src="/logo-light.svg" alt="" />
+      </Link>
       <div className="tools">
         <button className="theme" onClick={toggleTheme} aria-label="Switch between light and dark mode">◐</button>
         <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'}><i /><i /><i /></button>

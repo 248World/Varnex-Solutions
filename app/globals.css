@@ -209,3 +209,8 @@ main section:is(.feature,.blue,.clients){border-top:1px solid #d5d9e6}
 main section:is(.feature,.blue,.clients),[data-theme=light] main section:is(.feature,.blue,.clients){border-top:0}
 main .blue .steps li::before{background:var(--lime);color:var(--navy)}
 main .blue .steps li::after{background:var(--lime)!important}
+
+/* -------- Logo -------- */
+.logo{display:flex;flex-shrink:0}.logo img{height:2.25rem;width:auto}
+.logo .on-light,[data-theme=light] .logo .on-dark{display:none}[data-theme=light] .logo .on-light{display:block}
+@media(max-width:22rem){.logo img{height:1.8rem}}
