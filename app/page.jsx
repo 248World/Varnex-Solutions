@@ -25,10 +25,11 @@ export default function Home() {
       <div><p>A technology knowledge platform, live now.</p><a className="btn" href="https://dailycards.varnexsolutions.com">Open DailyCards</a></div>
     </section>
     <section className="band blue"><h2>How we work</h2><ol className="steps">{steps.map((s, i) => <li key={s} style={{ '--i': i }}>{s}</li>)}</ol></section>
-    <section className="clients"><h2>What our clients say</h2>
-      {testimonials.length ? testimonials.map(t => <figure key={t.name}><blockquote>{t.quote}</blockquote><figcaption>{t.name}, {t.role}</figcaption></figure>)
-        : <><p>Client feedback will appear here. Have you worked with us? Tell us how it went.</p><Link className="btn ghost" href="/contact">Share your experience</Link></>}
-    </section>
+    {testimonials.length > 0 && (
+      <section className="clients"><h2>What our clients say</h2>
+        {testimonials.map(t => <figure key={t.name}><blockquote>{t.quote}</blockquote><figcaption>{t.name}, {t.role}</figcaption></figure>)}
+      </section>
+    )}
     <section className="band lime marquee">
       <h2 className="sr">Have an idea? Let’s build it.</h2>
       {['', 'back'].map(dir => (
