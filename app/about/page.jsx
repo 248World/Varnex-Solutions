@@ -9,7 +9,7 @@ export default function About() {
       <img src="/founder.jpeg" alt="Varney D. Fahnbulleh, founder of Varnex Solutions" loading="lazy" />
       <div><h2>Meet our founder</h2><h3>Varney D. Fahnbulleh</h3>
         <p>Web and mobile applications engineer. “I build web and mobile applications that solve practical problems. I care about clear interfaces, clean code, and technology that makes everyday tasks easier.”</p>
-        <div className="actions">{[['Portfolio', 'https://248world.github.io/Portfolio/'], ['GitHub', 'https://github.com/248World'], ['LinkedIn', 'https://www.linkedin.com/in/varney-d-fahnbulleh-784449281'], ['Email', 'mailto:varfahnbulleh@gmail.com']].map(([label, href]) => <a key={label} className="btn ghost" href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
+        <div className="actions">{[['Portfolio', 'https://248world.github.io/Portfolio/'], ['GitHub', 'https://github.com/248World'], ['LinkedIn', 'https://www.linkedin.com/in/varney-d-fahnbulleh-784449281'], ['Email', 'mailto:hello@varnexsolutions.com']].map(([label, href]) => <a key={label} className="btn ghost" href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
       </div>
     </section></>)
 }
