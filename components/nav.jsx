@@ -1,14 +1,31 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/contact', 'Contact']]
 
 export default function Nav() {
   const path = usePathname()
   const [open, setOpen] = useState(false)
-  useEffect(() => setOpen(false), [path])
+  const nav = useRef(null)
+  const pill = useRef(null)
+
+  // Moves the pill behind a link; with no link it returns to the current page.
+  function glide(link) {
+    const target = link || nav.current.querySelector('[aria-current]')
+    const s = pill.current.style
+    s.opacity = target && target.offsetWidth ? 1 : 0
+    if (target) Object.assign(s, { width: `${target.offsetWidth}px`, height: `${target.offsetHeight}px`, transform: `translate(${target.offsetLeft}px, ${target.offsetTop}px)` })
+  }
+
+  useEffect(() => {
+    glide()
+    const size = new ResizeObserver(() => glide())
+    size.observe(nav.current)
+    document.fonts.ready.then(() => nav.current && glide())
+    return () => size.disconnect()
+  }, [path, open])
 
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
@@ -21,10 +38,14 @@ export default function Nav() {
       <Link href="/" className="logo">Varnex<span>Solutions</span></Link>
       <div className="tools">
         <button className="theme" onClick={toggleTheme} aria-label="Switch between light and dark mode">◐</button>
-        <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu">{open ? 'Close' : 'Menu'}</button>
+        <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'}><i /><i /><i /></button>
       </div>
-      <nav id="menu" aria-label="Main" className={open ? 'open' : ''}>
-        {links.map(([href, label]) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? 'page' : undefined}>{label}</Link>)}
+      <nav id="menu" ref={nav} aria-label="Main" className={open ? 'open' : ''}>
+        <span ref={pill} className="pill" aria-hidden="true" />
+        {links.map(([href, label]) => (
+          <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}
+            onClick={e => { if (!e.defaultPrevented) glide(e.currentTarget); setTimeout(() => setOpen(false), 250) }}>{label}</Link>
+        ))}
       </nav>
     </header>
   )
